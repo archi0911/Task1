@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Basic HTML Sample</title>
+  <!-- Simple inline style for demo -->
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; line-height: 1.6; padding: 24px; max-width: 800px; margin: auto; }
+    header { border-bottom: 1px solid #ddd; margin-bottom: 18px; padding-bottom: 8px; }
+    nav a { margin-right: 12px; text-decoration: none; color: inherit; }
+    .btn { display: inline-block; padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; cursor: pointer; }
+    footer { margin-top: 28px; font-size: 0.9rem; color: #666; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome — Basic HTML Sample</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About this page</h2>
+      <p>This is a minimal HTML5 example showing headings, a list, a form, and a small script.</p>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <ul>
+        <li>Semantic tags: &lt;header&gt;, &lt;main&gt;, &lt;section&gt;, &lt;footer&gt;</li>
+        <li>Responsive meta tag for mobile</li>
+        <li>Simple JavaScript interaction</li>
+      </ul>
+
+      <button class="btn" id="sayHi">Click me</button>
+    </section>
+
+    <section id="contact">
+      <h2>Contact form</h2>
+      <form id="contactForm" onsubmit="return handleSubmit(event)">
+        <label>
+          Name:<br />
+          <input type="text" name="name" required />
+        </label>
+        <br /><br />
+        <label>
+          Message:<br />
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <br /><br />
+        <button type="submit" class="btn">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Your Name — simple example</p>
+  </footer>
+
+  <script>
+    // small JS for demo
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('sayHi').addEventListener('click', () => {
+      alert('Hello! This is a simple HTML demo.');
+    });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.name.value.trim();
+      const msg = form.message.value.trim();
+      // In a real app you'd send this to a server
+      alert('Thanks, ' + (name || 'friend') + '! Your message was received:\n\n' + msg);
+      form.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
